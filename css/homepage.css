@@ -14,7 +14,7 @@
  padding:clamp(28px,3.4vw,62px) clamp(25px,3.8vw,66px) clamp(72px,6vw,100px);
  color:#fff;display:flex;flex-direction:column;justify-content:center
 }
-#home .intro .eyebrow{color:#ecd5a3;font-size:12px;letter-spacing:.12em;gap:10px}
+#home .intro .eyebrow{color:#ecd5a3;font-size:14px;letter-spacing:.12em;gap:10px}
 #home .intro .eyebrow:before{width:28px;height:2px;flex:none}
 #home .intro h1{font-size:clamp(42px,4vw,72px);line-height:1.08;letter-spacing:-.048em;margin:20px 0 16px;font-weight:700}
 #home .intro em{color:#e6cc94}
@@ -31,13 +31,13 @@
  display:flex;flex-direction:column;justify-content:center;background:#f7f8f5;border:1px solid #e7e9e3;border-radius:9px;padding:10px 13px;min-width:0
 }
 #home .search label:focus-within{border-color:#8a9e89;box-shadow:0 0 0 2px #12483b10}
-#home .search label>span{margin-bottom:3px;font-size:12px;gap:7px;line-height:1.35}
+#home .search label>span{margin-bottom:3px;font-size:14px;gap:7px;line-height:1.35}
 #home .search label>span i{font-size:16px;color:#987334}
 #home .search select{font-size:14px;min-height:27px;color:#33483f;cursor:pointer}
 #home .search .primary{font-size:14px;min-height:65px;gap:8px;border-radius:9px;padding:8px 10px}
 #home .quick{margin:15px auto 0;width:calc(100% - 64px);gap:8px}
-#home .quick strong{font-size:13px;color:#2c5043;margin-right:4px}
-#home .quick button{font-size:13px;border-color:#dfe6dd;background:#fff;padding:7px 13px}
+#home .quick strong{font-size:14px;color:#2c5043;margin-right:4px}
+#home .quick button{font-size:14px;border-color:#dfe6dd;background:#fff;padding:7px 13px}
 #home .quick button:hover{background:#f2f5f0;box-shadow:none;border-color:#a1b3a5}
 #home main section:not(.hero){margin-top:var(--home-section-space)}
 #home main section .grid{margin-top:var(--home-heading-gap)}
@@ -52,14 +52,14 @@
 #home #typeCards img{aspect-ratio:1.95;margin:0;border-radius:0;width:100%;height:auto}
 #home .type-info{padding:16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 #home .type-info strong{font-size:clamp(15px,1.12vw,20px);line-height:1.2;display:block}
-#home .type-info small{display:block;font-weight:400;color:#657369;font-size:12px;margin-top:5px}
+#home .type-info small{display:block;font-weight:400;color:#657369;font-size:14px;margin-top:5px}
 #home .type-info b,#home .city-info b{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;border:1px solid #dbdfd5;flex-shrink:0;font-size:18px}
 #home #cityCards button{border-radius:16px;text-align:left}
 #home #cityCards img{aspect-ratio:1.94;height:auto;object-fit:cover;object-position:center}
 #home #cityCards .city-info{background:linear-gradient(180deg,transparent 20%,#08261bbf 73%,#071c14ed 100%);padding:19px;gap:8px}
 #home #cityCards .city-info:after,#home #cityCards .city-label:after{display:none}
 #home #cityCards .city-label{background:none;position:static;display:block;padding:0;font-size:clamp(16px,1.45vw,27px);line-height:1.18}
-#home #cityCards small{display:block;font-weight:400;font-size:12px;color:#e0eae2;margin-top:5px}
+#home #cityCards small{display:block;font-weight:400;font-size:14px;color:#e0eae2;margin-top:5px}
 #home .city-info b{background:#ffffff22;border-color:#ffffff55;color:white;font-size:19px}
 #home #properties .row button,#home .recent-section .row button{font-size:14px;color:#21604f;text-decoration:underline;text-underline-offset:4px}
 #home .tabs{margin-top:20px;gap:8px}
@@ -71,7 +71,7 @@
 #home .listing .photo{border-radius:0;position:relative}
 #home .listing .photo img{height:auto;aspect-ratio:1.92}
 #home #recent .listing .photo img{aspect-ratio:1.78}
-#home .listing .badge{display:flex;align-items:center;gap:6px;top:14px;left:14px;border-radius:6px;padding:7px 10px;font-size:13px;font-weight:700;line-height:1.25;box-shadow:0 2px 7px #172c2920;max-width:calc(100% - 75px)}
+#home .listing .badge{display:flex;align-items:center;gap:6px;top:14px;left:14px;border-radius:6px;padding:7px 10px;font-size:14px;font-weight:700;line-height:1.25;box-shadow:0 2px 7px #172c2920;max-width:calc(100% - 75px)}
 #home .listing .badge:before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%;flex:none}
 #home .listing .badge-ready{background:#f1f8ed;color:#255b38}
 #home .listing .badge-construction{background:#fff3d9;color:#79540b}
@@ -141,32 +141,32 @@
  #home .hero-banner{display:flex;flex-direction:column;align-items:stretch;border-radius:16px;min-height:0}
  #home .hero-banner:after{display:none}
  #home .hero-banner .intro{width:100%;padding:25px 20px 23px}
- #home .intro .eyebrow{font-size:10px;gap:7px}
+ #home .intro .eyebrow{font-size:14px;gap:7px}
  #home .intro h1{font-size:clamp(34px,8vw,48px);margin:12px 0}
  #home .intro p{font-size:14px;line-height:1.5}
- #home .hero-link{margin-top:14px;font-size:13px;min-height:42px;padding:8px 13px}
+ #home .hero-link{margin-top:14px;font-size:14px;min-height:42px;padding:8px 13px}
  #home .hero-visual{position:relative;inset:auto;z-index:0;height:clamp(140px,40vw,225px)}
  #home .hero-visual img{object-position:75% center}
  #home .search{width:100%;margin:12px 0 0;grid-template-columns:repeat(2,minmax(0,1fr));padding:11px;gap:9px}
  #home .search label,#home .search label:first-child{padding:9px}
- #home .search label>span{font-size:12px}
- #home .search select{font-size:13px}
+ #home .search label>span{font-size:14px}
+ #home .search select{font-size:14px}
  #home .quick{width:100%;margin:14px 0 0}
  #home main{--home-section-space:28px;--home-heading-gap:18px}
  #home #typeCards img{aspect-ratio:1.45}
  #home .type-info{padding:10px}
  #home .type-info strong{font-size:14px}
- #home .type-info small{font-size:11px}
+ #home .type-info small{font-size:14px}
  #home .type-info b{width:24px;height:24px;font-size:14px}
  #home #cityCards img{aspect-ratio:1.28}
  #home #cityCards .city-info{padding:10px}
  #home #cityCards .city-label{font-size:15px}
- #home #cityCards small{font-size:10px}
+ #home #cityCards small{font-size:14px}
  #home .city-info b{width:24px;height:24px;font-size:14px}
  #home .listing .copy{padding:18px}
  #home .listing .actions>*{font-size:15px}
  #home .budget-section{padding:20px 14px}
- #home #ranges button{padding:12px;font-size:12px}
+ #home #ranges button{padding:12px;font-size:14px}
  #home #steps .grid{gap:12px}
  #home #steps .grid>div{padding:20px}
  #home #partners strong{padding:16px 5px}
@@ -195,13 +195,13 @@
 #home .type-info strong{font-size:clamp(17px,1.19vw,21px)}
 #home .type-info small{font-size:14px;color:#55675d}
 #home .type-info b{background:#f3f6ef;color:#315d47}
-#home .inventory-note{font-size:13px!important;color:#5f6f64;margin-top:8px}
-#home .callback-note{display:block;color:#e2e9df;font-size:11px;font-weight:400;line-height:1.4;margin-top:5px}
+#home .inventory-note{font-size:14px!important;color:#5f6f64;margin-top:8px}
+#home .callback-note{display:block;color:#e2e9df;font-size:14px;font-weight:400;line-height:1.4;margin-top:5px}
 
 /* Testimonials: card author hierarchy, consistent rating and quote treatment */
 #home .customer-stories{background:#f2f5ef;border:1px solid #e1e7db;border-radius:22px;padding:clamp(23px,3.1vw,48px)}
 #home .stories-heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-#home .stories-heading .local{font-size:13px;color:#5b6c60;margin:0}
+#home .stories-heading .local{font-size:14px;color:#5b6c60;margin:0}
 #home .stories-grid{gap:20px}
 #home .customer-stories .story{position:relative;display:flex;flex-direction:column;gap:20px;min-width:0;background:#fff;border:1px solid #e3e8df;border-radius:15px;padding:clamp(20px,2vw,32px);box-shadow:0 4px 16px #173a2b09}
 #home .customer-stories .story:before{display:none}
@@ -215,11 +215,11 @@
 @media(max-width:760px){
  #home .quick{margin-top:12px;padding:8px 0 13px;gap:7px}
  #home .quick strong{font-size:14px}
- #home .quick button{font-size:13px;padding:8px 11px}
+ #home .quick button{font-size:14px;padding:8px 11px}
 
  #home .type-info{padding:10px}
  #home .type-info strong{font-size:15px}
- #home .type-info small{font-size:12px}
+ #home .type-info small{font-size:14px}
  #home .customer-stories{padding:19px 15px;border-radius:16px}
  #home .stories-grid{gap:12px}
  #home .customer-stories .story{padding:17px;gap:14px}
@@ -230,3 +230,25 @@
 
 /* Unified section rhythm, including the sticky callback in its natural position. */
 #home main #contact{margin-top:var(--home-section-space)}
+
+/* Homepage type and controls follow the shared readability scale. */
+#home .search label>span{font-size:15px}
+#home .search select{font-size:16px}
+#home .search .primary{font-size:16px}
+#home .quick button,#home .tabs button{font-size:15px}
+#home .type-info small,#home #cityCards small{font-size:15px;line-height:1.4}
+#home .listing .badge{font-size:14px}
+#home .property-location{font-size:16px}
+#home .property-facts,#home #recent .property-facts{font-size:15px;line-height:1.5}
+#home .listing .actions>*,#home #recent .listing .actions>*{font-size:15px}
+#home .inventory-note{font-size:14px!important;color:#52635a}
+#home .callback-note{font-size:14px;line-height:1.35}
+#home #ranges button{font-size:15px}
+#home .stories-heading .local{font-size:14px}
+@media(max-width:760px){
+ #home .search label>span{font-size:14px}
+ #home .search select{font-size:15px}
+ #home .type-info small,#home #cityCards small{font-size:14px}
+ #home .quick button,#home .tabs button{font-size:14px}
+ #home .listing .actions>*,#home #recent .listing .actions>*{font-size:15px}
+}

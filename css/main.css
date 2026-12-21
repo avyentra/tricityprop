@@ -39,7 +39,7 @@ header nav a:first-child,header nav a:hover,nav button:hover,footer button:hover
 .hero{position:relative;isolation:isolate}
 .hero:before{content:"";position:absolute;inset:0 0 auto;height:clamp(425px,28.3vw,650px);background:linear-gradient(90deg,var(--ivory) 38%,transparent 58%),url(../images/hero.webp) right center/auto 100% no-repeat,var(--ivory);z-index:-1}
 .intro{padding-top:clamp(54px,4.45vw,100px);height:clamp(365px,24.9vw,585px)}
-.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:clamp(12px,.84vw,16px);font-weight:bold;display:flex;align-items:center;gap:14px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:clamp(14px,.84vw,16px);font-weight:bold;display:flex;align-items:center;gap:14px}
 .intro .eyebrow:before{content:"";background:var(--gold);width:50px;height:3px}
 h1,h2,h3,p,blockquote{margin:0}
 h1{font-size:clamp(54px,4.28vw,87px);line-height:1.13;letter-spacing:-.035em;margin:clamp(20px,1.6vw,32px) 0}
@@ -119,7 +119,7 @@ footer h3:before{content:'';display:block;background:var(--gold);width:36px;heig
 footer button,footer a{display:block;font-weight:400;margin:10px 0;text-align:left}
 .bottom{border-top:1px solid #527669;margin-top:36px;padding:18px 0}
 .bottom a{margin-right:auto}
-footer small{font-size:13px}
+footer small{font-size:14px}
 .empty{grid-column:1/-1;background:var(--ivory);padding:36px;text-align:center;border-radius:15px}
 .empty button{margin-top:16px}
 dialog{color:var(--green);border:0;border-radius:20px;max-width:min(92%,600px);width:100%;padding:30px;max-height:90dvh}
@@ -138,3 +138,11 @@ dialog small{color:var(--gray)}
 
 @media(max-width:700px){.hero:before{background-image:linear-gradient(90deg,var(--ivory) 38%,transparent 58%),url(../images/hero-small.webp)}}
 .actions a.outline{display:inline-flex;align-items:center;justify-content:center;text-align:center}
+
+/* Consistent readable typography on every page. */
+body{line-height:1.55}
+footer a,footer button{font-size:16px;line-height:1.5}
+footer h3{font-size:clamp(19px,1.25vw,23px)}
+footer small,dialog small{font-size:14px;line-height:1.5}
+dialog form label{font-size:16px;line-height:1.45}
+dialog :is(input,select,textarea){font-size:16px}

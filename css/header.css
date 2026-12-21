@@ -40,13 +40,17 @@
  :root{--header-height:70px}
  .site-header>.row{width:94%;gap:8px}
  .site-header .logo{width:clamp(121px,37vw,170px)}
- .site-header .callback{min-height:42px;font-size:13px;padding:9px 12px}
+ .site-header .callback{min-height:42px;font-size:14px;padding:9px 12px}
  .site-header #menu{width:42px;height:42px}
 }
 @media(max-width:360px){
  .site-header>.row{gap:6px}
  .site-header .logo{width:119px}
- .site-header .callback{font-size:12px;padding:9px 8px}
+ .site-header .callback{font-size:14px;padding:9px 8px}
  .site-header #menu{width:40px;height:42px}
 }
 @media(prefers-reduced-motion:reduce){.site-header *,.site-header *:before,.site-header *:after{transition:none!important;animation:none!important}}
+
+/* Prevent tiny mobile header button labels while retaining compact fit. */
+@media(min-width:1151px){.site-header #nav>a{font-size:clamp(16px,.91vw,17px)}}
+@media(max-width:360px){.site-header .logo{width:112px}.site-header .callback{font-size:14px;padding:8px 7px}}
