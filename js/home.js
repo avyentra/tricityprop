@@ -50,7 +50,7 @@ function card(p,recent){
  <strong class="badge">${p.stage}</strong>
  <button class="heart" data-save="${p.id}" aria-label="Save ${label}" aria-pressed="${saved.has(p.id)}">${icon('heart')}</button>
  <div class="copy"><strong>${price(p)}</strong><h3>${label}</h3><p>${recent?p.city+' · '+area(p):area(p)+' · '+p.extra}</p>
- <div class="actions"><button class="outline" data-view="${p.id}">View details</button><button class="primary" data-lead="${p.id}">Enquire now</button></div></div></article>`;
+ <div class="actions"><a class="outline" href="${propertyUrls[p.id]}">View details</a><button class="primary" data-lead="${p.id}">Enquire now</button></div></div></article>`;
 }
 function render(list,sel,recent=false){
  $(sel).innerHTML=list.map(p=>card(p,recent)).join('')||'<div class="empty"><h3>'+(mode==='saved'&&!recent?'No saved homes yet. Tap the heart to save one.':'No properties match this selection.')+'</h3><button data-all class="outline">View all properties</button></div>';
@@ -91,7 +91,7 @@ function modal(title,body){
  $('#close').focus();
 }
 function details(p){
- modal(p.title+' in '+p.city,image(p.image)+'<h3>'+price(p)+'</h3><p>'+area(p)+' · '+p.extra+'</p><p>'+p.stage+' · TP-100'+p.id+'</p><div class="actions"><button class="primary" data-lead="'+p.id+'">Enquire now</button><button class="outline" data-visit="'+p.id+'">Request site visit</button></div>');
+ if(p) location.href=propertyUrls[p.id];
 }
 function lead(p,visit=false){
  const title=visit?'Request a site visit':p?'Enquire now':'Get a callback';
@@ -165,3 +165,5 @@ window.addEventListener('resize', updateCallbackVisibility);
 window.addEventListener('pageshow', updateCallbackVisibility);
 document.fonts.ready.then(updateCallbackVisibility);
 updateCallbackVisibility();
+
+const incoming=new URLSearchParams(location.search);if(incoming.has('saved'))show('saved');else if(incoming.has('city')||incoming.has('type')){form.reset();if(incoming.has('city'))f.city.value=cities[Number(incoming.get('city'))]||'';if(incoming.has('type'))f.type.value=types[Number(incoming.get('type'))]||'';sizes();search(false);}

@@ -17,7 +17,7 @@
  #menu{display:block;font-size:25px;width:44px}
  header .gold{margin-left:auto}
  header nav{display:none;position:absolute;top:100%;left:0;right:0;background:white;padding:24px 5%;box-shadow:0 12px 20px #162b181c}
- nav.open{display:grid;gap:0}
+ nav.open{display:grid;gap:0;max-height:calc(100dvh - var(--header-height));overflow-y:auto}
  nav>*{text-align:left;padding:12px}
  .intro p{max-width:44%}
  .hero:before{background-image:linear-gradient(90deg,var(--ivory) 30%,#faf9f6f0 44%,transparent 75%),url(../images/hero.webp)}
@@ -32,7 +32,8 @@
  .wrap{width:90%}
  .grid,.stats{gap:14px}
  .logo{width:142px}
- header .row{height:72px;gap:8px}
+ :root{--header-height:73px}
+ header .row{height:calc(var(--header-height) - 1px);gap:8px}
  header .gold{padding:9px 12px;min-height:40px;font-size:13px}
  #menu{width:32px}
  .hero:before{height:380px;background:linear-gradient(180deg,var(--ivory) 47%,transparent 65%),url(../images/hero.webp) 84% bottom/auto 53% no-repeat,var(--ivory)}

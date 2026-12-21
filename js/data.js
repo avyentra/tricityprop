@@ -15,3 +15,5 @@ const properties = [
   id,city:cities[c],type:types[t],price,bhk,area,image,stage:stages[s],extra,featured,
   title:(bhk?bhk+' BHK ':'Residential ')+['flat','kothi','villa','plot'][t]
 }));
+
+const propertyUrls = {"7": "2-bhk-flat-in-kharar-7.html", "6": "3-bhk-flat-in-new-chandigarh-6.html", "5": "4-bhk-kothi-in-mohali-5.html", "4": "3-bhk-flat-in-derabassi-4.html", "3": "3-bhk-flat-in-mohali-3.html", "2": "4-bhk-villa-in-zirakpur-2.html", "1": "residential-plot-in-panchkula-1.html"};

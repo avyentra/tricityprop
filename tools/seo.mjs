@@ -33,3 +33,11 @@ writeFileSync('index.html',html);
 writeFileSync('robots.txt','User-agent: *\nAllow: /\n'+(live?'Sitemap: '+base+'sitemap.xml\n':''));
 writeFileSync('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>'+base+'</loc></url>\n</urlset>\n');
 console.log(live?'Indexing enabled':'Preview remains noindex',base);
+// Sample detail pages stay noindex until verified inventory replaces the demo.
+import {readdirSync} from 'node:fs';
+for(const file of readdirSync('.').filter(f=>/-\d+\.html$/.test(f))){
+ let page=readFileSync(file,'utf8').replace(/<!-- DETAIL-SEO -->[^]*?<!-- END-DETAIL-SEO -->/g,'');
+ const canonical=base+file;
+ page=page.replace('</head>',`<!-- DETAIL-SEO --><link rel="canonical" href="${canonical}"><meta property="og:url" content="${canonical}"><!-- END-DETAIL-SEO --></head>`);
+ writeFileSync(file,page);
+}
