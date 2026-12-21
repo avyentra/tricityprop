@@ -4,7 +4,7 @@ document.querySelector('#viewer-close').onclick=()=>document.querySelector('#vie
 q('#allphotos').onclick=()=>showPhoto(0);q('#visit').onclick=()=>q('#lead select').selectedIndex=0;
 q('#menu').onclick=()=>{const open=q('#nav').classList.toggle('open');q('#menu').setAttribute('aria-expanded',open)};
 q('.callback').onclick=()=>q('#enquiry').scrollIntoView({behavior:'smooth'});
-q('#saved').onclick=()=>location.href='index.html?saved=1#properties';
+q('#saved').onclick=()=>location.href='properties.html?saved=1';
 q('#info-close').onclick=()=>q('#info').close();
 document.querySelectorAll('footer button').forEach(el=>el.onclick=()=>{if(el.dataset.city!==undefined||el.dataset.type!==undefined){location.href='index.html?'+(el.dataset.city!==undefined?'city='+el.dataset.city:'type='+el.dataset.type)+'#properties'}else{q('#info-title').textContent=el.dataset.info;q('#info').showModal()}});
 const bath=p.extra.match(/(\d+) baths/);q('.facts').innerHTML += '<div><small>Bathrooms</small><strong>'+(bath?bath[1]:'To be confirmed')+'</strong></div><div><small>Parking</small><strong>'+(p.extra.includes('Parking')?'Listed':'To be confirmed')+'</strong></div>';

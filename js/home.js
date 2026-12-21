@@ -10,7 +10,12 @@ const icons={
  team:'M3 14v-3a9 9 0 1 1 18 0v6q0 5-8 5M3 12h4v6H3Zm14 0h4v6h-4Z',
  arch:'M2 12 12 4l10 8M2 20l10-8 10 8',tower:'M4 20V9l2-1v12Zm7 0V4l2-1v17Zm7 0V8l2 1v11Z',
  peak:'M1 20 11 3l4 7-7 10ZM14 20l5-8 4 8Z',roof:'M2 9l10-5 10 5M2 14l10-5 10 5M2 19l10-5 10 5',
- heart:'M12 21 3 12C-3 4 7 0 12 7c5-7 15-3 9 5Z'
+ heart:'M12 21 3 12C-3 4 7 0 12 7c5-7 15-3 9 5Z',
+ area:'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M4 4l6 6m10 10-6-6',
+ bath:'M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5ZM6 12V6a3 3 0 0 1 6 0v1M6 20v2m12-2v2',
+ parking:'M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Zm3 14V7h4a3 3 0 0 1 0 6H9',
+ garden:'M12 22V10M12 15C4 15 3 9 3 5c6 0 9 3 9 8m0-2c0-5 4-8 9-8 0 6-3 9-9 9',
+ check:'M5 12l4 4L19 6',arrow:'M4 12h15m-6-6 6 6-6 6'
 };
 function icon(name){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[name]+'"/></svg>'}
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
@@ -34,56 +39,51 @@ const altText={
  city0:'Airport Road in Mohali',city1:'Aerial view of Baltana, Zirakpur',city2:'Residential street in Sector 17, Panchkula',
  city3:'Mohali–Kharar flyover',city4:'New Chandigarh skyline',city9:'Aerial view of the Derabassi campus'
 };
-const image=name=>'<img src="images/'+name+'.webp" loading="lazy" decoding="async" alt="'+altText[name]+'">';
-$('#typeCards').innerHTML=types.map((v,i)=>'<button data-type="'+i+'">'+image(['flat','house','villa','plot'][i])+v+'</button>').join('');
-$('#cityCards').innerHTML=cities.map((v,i)=>'<button data-city="'+i+'">'+image('city'+[0,1,2,3,4,9][i])+'<span>'+v+'</span></button>').join('');
-$('#ranges').innerHTML=budgets.map((v,i)=>'<button data-budget="'+i+'">'+v+'</button>').join('');
+const dimensions={flat:[508,281],house:[505,281],villa:[894,485],plot:[505,281],new:[320,128],pool:[318,128],city0:[640,381],city1:[900,598],city2:[800,600],city3:[800,600],city4:[900,508],city9:[900,386]};
+const image=name=>'<img src="images/'+name+'.webp" width="'+dimensions[name][0]+'" height="'+dimensions[name][1]+'" loading="lazy" decoding="async" alt="'+altText[name]+'">';
+const countText=(n)=>n+' '+(n===1?'property':'properties');
+$('#typeCards').innerHTML=types.map((v,i)=>'<button data-type="'+i+'">'+image(['flat','house','villa','plot'][i])+'<div class="type-info"><div><strong>'+v+'</strong><small>'+countText(properties.filter(p=>p.type===v).length)+'</small></div><b aria-hidden="true">↗</b></div></button>').join('');
+$('#cityCards').innerHTML=cities.map((v,i)=>'<button data-city="'+i+'">'+image('city'+[0,1,2,3,4,9][i])+'<span class="city-info"><span class="city-label"><strong>'+v+'</strong><small>'+countText(properties.filter(p=>p.city===v).length)+'</small></span><b aria-hidden="true">↗</b></span></button>').join('');
+$('#ranges').innerHTML=budgets.map((v,i)=>'<button data-budget="'+i+'"><i aria-hidden="true">'+icon('wallet')+'</i><span>'+v+'</span></button>').join('');
 let saved=new Set();
 try{saved=new Set(JSON.parse(localStorage.getItem('tp-home-saved')||'[]'))}catch{}
-let mode='featured', matches=properties, category=0, statusTab=0;
+let category=0, statusTab=0;
 const price=p=>'₹'+(p.price>=100?p.price/100+' crore':p.price+' lakh');
 const area=p=>p.area.toLocaleString('en-IN')+(p.bhk?' sq. ft.':' sq. yd.');
+function factIcon(text){return /bath/i.test(text)?'bath':/parking/i.test(text)?'parking':/garden|park/i.test(text)?'garden':'check'}
 function card(p,recent){
- const label=recent?p.title:p.title+' in '+p.city;
+ const label=p.title+' in '+p.city;
+ const stageClass=['ready','construction','launch'][stages.indexOf(p.stage)]||'ready';
+ const extras=p.extra.split('·').map(x=>x.trim()).filter(Boolean);
  return `<article class="listing">
- <button class="photo" data-view="${p.id}" aria-label="View ${p.title} in ${p.city}">${image(p.image)}</button>
- <strong class="badge">${p.stage}</strong>
+ <a class="photo" href="${propertyUrls[p.id]}" aria-label="View ${label}">${image(p.image)}</a>
+ <strong class="badge badge-${stageClass}">${p.stage}</strong>
  <button class="heart" data-save="${p.id}" aria-label="Save ${label}" aria-pressed="${saved.has(p.id)}">${icon('heart')}</button>
- <div class="copy"><strong>${price(p)}</strong><h3>${label}</h3><p>${recent?p.city+' · '+area(p):area(p)+' · '+p.extra}</p>
- <div class="actions"><a class="outline" href="${propertyUrls[p.id]}">View details</a><button class="primary" data-lead="${p.id}">Enquire now</button></div></div></article>`;
+ <div class="copy">
+ <div class="property-heading"><strong class="property-price">${price(p)}</strong><h3><a href="${propertyUrls[p.id]}">${p.title}</a></h3>
+ <p class="property-location">${icon('pin')}${p.city}</p></div>
+ <div class="property-facts" aria-label="Property specifications"><span>${icon('area')}${area(p)}</span>${extras.map(x=>'<span>'+icon(factIcon(x))+x+'</span>').join('')}</div>
+ <div class="actions"><a class="outline" href="${propertyUrls[p.id]}">View details ${icon('arrow')}</a><button class="primary" data-lead="${p.id}">Enquire now</button></div></div></article>`;
 }
 function render(list,sel,recent=false){
- $(sel).innerHTML=list.map(p=>card(p,recent)).join('')||'<div class="empty"><h3>'+(mode==='saved'&&!recent?'No saved homes yet. Tap the heart to save one.':'No properties match this selection.')+'</h3><button data-all class="outline">View all properties</button></div>';
+ $(sel).innerHTML=list.map(p=>card(p,recent)).join('')||'<div class="empty"><h3>No properties match this selection.</h3><button data-all class="outline">View all properties</button></div>';
 }
 function tabs(el,names,active){
  $(el).innerHTML=names.map((n,i)=>'<button data-tab="'+i+'" aria-pressed="'+(i===active)+'" class="'+(i===active?'active':'')+'">'+n+'</button>').join('');
 }
 function refresh(){
- const list=mode==='saved'?properties.filter(p=>saved.has(p.id)):mode==='search'?matches:properties;
- const filtered=category?list.filter(p=>p.type===types[[0,0,3,2,1][category]]):mode==='featured'?list.filter(p=>p.featured):list;
- $('#heading').textContent=({featured:'Featured Properties in Tricity',search:'Search results',saved:'Saved properties',all:'All properties'})[mode];
- $('#tag').textContent=mode==='featured'?'Discover your next home':filtered.length+' '+(filtered.length===1?'match':'matches');
- $('#all').textContent=mode==='all'?'Show featured →':'View all properties →';
+ const filtered=category?properties.filter(p=>p.type===types[[0,0,3,2,1][category]]):properties.filter(p=>p.featured);
+ $('#heading').textContent='Featured Properties in Tricity';
+ $('#tag').hidden=true;
+ $('#all').textContent='View all properties →';
  tabs('#typeTabs',['All','Flats','Plots','Villas','Kothis'],category);
- $('#typeTabs').hidden=mode==='search'||mode==='saved';
+ $('#typeTabs').hidden=false;
  render(filtered,'#results');
  tabs('#statusTabs',['All',...stages],statusTab);
  render(properties.filter(p=>!statusTab||p.stage===stages[statusTab-1]).slice(0,4),'#recent',true);
  $('#saved').textContent='Saved'+(saved.size?' ('+saved.size+')':'');
 }
-function show(modeName){
- mode=modeName;category=0;refresh();$('#properties').scrollIntoView();
-}
-function search(ready=false){
- const {city,type,budget,size}=f;
- matches=properties.filter(p=>{
-   const b=p.price<30?0:p.price<50?1:p.price<75?2:p.price<100?3:p.price<=200?4:5;
-   const s=p.bhk?Math.min(p.bhk,5):p.area<100?1:p.area<=200?2:p.area<=300?3:4;
-   return (!ready||p.stage===stages[0])&&(!city.value||p.city===city.value)&&(!type.value||p.type===type.value)&&
-    (!budget.value||b===budget.selectedIndex-1)&&(!size.value||(!!p.bhk===(type.value!=='Plots')&&size.selectedIndex===s));
- });
- show('search');
-}
+function search(ready=false){const params=new URLSearchParams();for(const key of ['city','type','budget','size'])if(f[key].value)params.set(key,f[key].value);if(ready)params.set('stage',stages[0]);location.href='properties.html'+(params.size?'?'+params:'');}
 form.onsubmit=e=>{e.preventDefault();search()};
 function modal(title,body){
  $('#inside').innerHTML='<h2 id="dialogTitle">'+title+'</h2>'+body;
@@ -123,8 +123,8 @@ document.addEventListener('click',e=>{
  const d=el.dataset;
  const p=properties.find(item=>item.id===Number(d.view||d.lead||d.visit));
  if(el.id==='close')popup.close();
- else if(el.id==='saved')show('saved');
- else if('all' in d){e.preventDefault();form.reset();sizes();show(el.id==='all'&&mode==='all'?'featured':'all')}
+ else if(el.id==='saved')location.href='properties.html?saved=1';
+ else if('all' in d){e.preventDefault();form.reset();sizes();location.href='properties.html'}
  else if('save' in d){
    const id=Number(d.save);saved.has(id)?saved.delete(id):saved.add(id);
    try{localStorage.setItem('tp-home-saved',JSON.stringify([...saved]))}catch{}
@@ -166,4 +166,4 @@ window.addEventListener('pageshow', updateCallbackVisibility);
 document.fonts.ready.then(updateCallbackVisibility);
 updateCallbackVisibility();
 
-const incoming=new URLSearchParams(location.search);if(incoming.has('saved'))show('saved');else if(incoming.has('city')||incoming.has('type')){form.reset();if(incoming.has('city'))f.city.value=cities[Number(incoming.get('city'))]||'';if(incoming.has('type'))f.type.value=types[Number(incoming.get('type'))]||'';sizes();search(false);}
+const incoming=new URLSearchParams(location.search);if(incoming.has('saved'))location.replace('properties.html?saved=1');else if(incoming.has('city')||incoming.has('type')){form.reset();if(incoming.has('city'))f.city.value=cities[Number(incoming.get('city'))]||'';if(incoming.has('type'))f.type.value=types[Number(incoming.get('type'))]||'';sizes();search(false);}

@@ -29,20 +29,20 @@
 <link href="css/responsive.css" rel="stylesheet"/>
 <script defer="" src="js/data.js"></script>
 <script defer="" src="js/home.js"></script>
-</head>
+<link rel="stylesheet" href="css/motion.css"/><script defer src="js/motion.js"></script><link rel="stylesheet" href="css/homepage.css"/><link rel="stylesheet" href="css/header.css"></head>
 <body id="home">
 <a class="skip" href="#main">Skip to property search</a>
-<header><div class="wrap row">
+<header class="site-header"><div class="wrap row">
 <a href="#home"><img alt="Tricity Properties" class="logo" height="342" src="images/logo.png" width="1174"/></a>
-<nav id="nav"><a href="#home">Home</a><a data-all="" href="#properties">Properties</a><a href="#locations">Locations</a><a href="#steps">How it works</a><a href="#about">About us</a><button id="saved">Saved</button></nav>
-<button class="gold callback">Get a Callback</button><button aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation" id="menu">☰</button>
+<nav id="nav" aria-label="Main navigation"><a href="#home" aria-current="page">Home</a><a data-all="" href="properties.html">Properties</a><a href="#locations">Locations</a><a href="#steps">How it works</a><a href="#about">About us</a><button id="saved">Saved</button></nav>
+<button class="gold callback">Get a Callback</button><button aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation" id="menu"><span aria-hidden="true"></span></button>
 </div></header>
 <main id="main">
 <section class="hero"><div class="wrap">
-<div class="intro"><div class="eyebrow">Mohali · Zirakpur · Panchkula</div>
-<h1>Find your home <br/>in <em>Tricity.</em></h1>
-<p>Explore flats, villas, independent houses and plots for sale by location and budget.</p></div>
-<form aria-label="Search properties" class="search" id="search" role="search">
+<div class="hero-banner"><div class="intro"><div class="eyebrow">Mohali · Zirakpur · Panchkula</div>
+<h1>Find your home<br/>in <em>Tricity.</em></h1>
+<p>Explore flats, villas, independent houses and residential plots across Tricity.</p><a class="hero-link" href="properties.html">Explore properties <span aria-hidden="true">→</span></a></div><picture class="hero-visual"><source media="(max-width:700px)" srcset="images/hero-small.webp"/><img alt="Contemporary landscaped villa with a warm stone facade" width="1536" height="490" src="images/hero.webp" fetchpriority="high" decoding="async"/></picture></div>
+<form aria-label="Search properties" class="search" id="search" action="properties.html" method="get" role="search">
 <label><span><i data-icon="pin"></i>Location</span><select aria-label="Location" name="city"><option value="">Select city or locality</option></select></label>
 <label><span><i data-icon="home"></i>Property type</span><select aria-label="Property type" name="type"><option value="">All property types</option></select></label>
 <label><span><i data-icon="wallet"></i>Budget</span><select aria-label="Budget" name="budget"><option value="">Any budget</option></select></label>
@@ -50,7 +50,7 @@
 <button class="primary"><i data-icon="search"></i>Search properties</button>
 </form>
 <noscript><p>Enable JavaScript to filter listings, save homes or preview an enquiry.</p></noscript>
-<div class="quick"><strong>Quick searches</strong><button data-quick="2">2 BHK flats</button><button data-quick="3">3 BHK flats</button><button data-quick="ready">Ready to move</button><button data-quick="plot">Residential plots</button></div>
+<div class="quick" aria-label="Quick property searches"><strong>Quick searches</strong><button data-quick="2">2 BHK flats</button><button data-quick="3">3 BHK flats</button><button data-quick="ready">Ready to move</button><button data-quick="plot">Residential plots</button></div>
 </div></section>
 <div class="wrap">
 <section id="types"><h2>Explore by property type</h2><div class="grid four" id="typeCards">
@@ -60,54 +60,75 @@
 <p class="local">Browse homes and plots for sale in Mohali, Zirakpur, Panchkula, Kharar, New Chandigarh and Derabassi.</p><div class="grid three" id="cityCards">
 <button data-city="0"><img alt="Airport Road in Mohali" decoding="async" height="381" loading="lazy" src="images/city0.webp" width="640"/><span>Mohali</span></button><button data-city="1"><img alt="Aerial view of Baltana, Zirakpur" decoding="async" height="598" loading="lazy" src="images/city1.webp" width="900"/><span>Zirakpur</span></button><button data-city="2"><img alt="Residential street in Sector 17, Panchkula" decoding="async" height="600" loading="lazy" src="images/city2.webp" width="800"/><span>Panchkula</span></button><button data-city="3"><img alt="Mohali–Kharar flyover" decoding="async" height="600" loading="lazy" src="images/city3.webp" width="800"/><span>Kharar</span></button><button data-city="4"><img alt="New Chandigarh skyline" decoding="async" height="508" loading="lazy" src="images/city4.webp" width="900"/><span>New Chandigarh</span></button><button data-city="5"><img alt="Aerial view of the Derabassi campus" decoding="async" height="386" loading="lazy" src="images/city9.webp" width="900"/><span>Derabassi</span></button>
 </div></section>
-<section id="properties"><div class="eyebrow" id="tag">Discover your next home</div>
+<section id="properties"><div class="eyebrow" id="tag" hidden></div>
 <div class="row"><h2 id="heading">Featured Properties in Tricity</h2><button data-all="" id="all">View all properties →</button></div>
-<div class="tabs" id="typeTabs"></div>
+<p class="local inventory-note">Illustrative listings. Prices and availability require confirmation.</p><div class="tabs" id="typeTabs"></div>
 <div aria-live="polite" class="grid three" id="results">
 <article class="listing">
-<button aria-label="View 3 BHK flat in Mohali" class="photo" data-view="3"><img alt="Apartment towers overlooking a landscaped garden" decoding="async" height="281" loading="lazy" src="images/flat.webp" width="508"/></button>
-<strong class="badge">Ready to Move</strong>
-<button aria-label="Save 3 BHK flat in Mohali" aria-pressed="false" class="heart" data-save="3"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 21 3 12C-3 4 7 0 12 7c5-7 15-3 9 5Z"></path></svg></button>
-<div class="copy"><strong>₹75 lakh</strong><h3>3 BHK flat in Mohali</h3><p>1,450 sq. ft. · 2 baths · Parking</p>
-<div class="actions"><a class="outline" href="3-bhk-flat-in-mohali-3.html">View details</a><button class="primary" data-lead="3">Enquire now</button></div></div></article><article class="listing">
-<button aria-label="View 4 BHK villa in Zirakpur" class="photo" data-view="2"><img alt="Contemporary villa with a wood-panelled facade" decoding="async" height="485" loading="lazy" src="images/villa.webp" width="894"/></button>
-<strong class="badge">Ready to Move</strong>
-<button aria-label="Save 4 BHK villa in Zirakpur" aria-pressed="false" class="heart" data-save="2"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 21 3 12C-3 4 7 0 12 7c5-7 15-3 9 5Z"></path></svg></button>
-<div class="copy"><strong>₹1.25 crore</strong><h3>4 BHK villa in Zirakpur</h3><p>2,850 sq. ft. · 4 baths · Garden</p>
-<div class="actions"><a class="outline" href="4-bhk-villa-in-zirakpur-2.html">View details</a><button class="primary" data-lead="2">Enquire now</button></div></div></article><article class="listing">
-<button aria-label="View Residential plot in Panchkula" class="photo" data-view="1"><img alt="Open residential plot beside a paved road" decoding="async" height="281" loading="lazy" src="images/plot.webp" width="505"/></button>
-<strong class="badge">Ready to Move</strong>
-<button aria-label="Save Residential plot in Panchkula" aria-pressed="false" class="heart" data-save="1"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 21 3 12C-3 4 7 0 12 7c5-7 15-3 9 5Z"></path></svg></button>
-<div class="copy"><strong>₹48 lakh</strong><h3>Residential plot in Panchkula</h3><p>250 sq. yd. · East facing</p>
-<div class="actions"><a class="outline" href="residential-plot-in-panchkula-1.html">View details</a><button class="primary" data-lead="1">Enquire now</button></div></div></article>
+ <a class="photo" href="3-bhk-flat-in-mohali-3.html" aria-label="View 3 BHK flat in Mohali"><img src="images/flat.webp" width="508" height="281" loading="lazy" decoding="async" alt="Apartment towers overlooking a landscaped garden"></a>
+ <strong class="badge badge-ready">Ready to Move</strong>
+ <button class="heart" data-save="3" aria-label="Save 3 BHK flat in Mohali" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 3 12C-3 4 7 0 12 7c5-7 15-3 9 5Z"/></svg></button>
+ <div class="copy">
+ <div class="property-heading"><strong class="property-price">₹75 lakh</strong><h3><a href="3-bhk-flat-in-mohali-3.html">3 BHK flat</a></h3>
+ <p class="property-location"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM12 6a3 3 0 1 0 .01 0"/></svg>Mohali</p></div>
+ <div class="property-facts" aria-label="Property specifications"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M4 4l6 6m10 10-6-6"/></svg>1,450 sq. ft.</span><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5ZM6 12V6a3 3 0 0 1 6 0v1M6 20v2m12-2v2"/></svg>2 baths</span><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Zm3 14V7h4a3 3 0 0 1 0 6H9"/></svg>Parking</span></div>
+ <div class="actions"><a class="outline" href="3-bhk-flat-in-mohali-3.html">View details <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button class="primary" data-lead="3">Enquire now</button></div></div></article><article class="listing">
+ <a class="photo" href="4-bhk-villa-in-zirakpur-2.html" aria-label="View 4 BHK villa in Zirakpur"><img src="images/villa.webp" width="894" height="485" loading="lazy" decoding="async" alt="Contemporary villa with a wood-panelled facade"></a>
+ <strong class="badge badge-ready">Ready to Move</strong>
+ <button class="heart" data-save="2" aria-label="Save 4 BHK villa in Zirakpur" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 3 12C-3 4 7 0 12 7c5-7 15-3 9 5Z"/></svg></button>
+ <div class="copy">
+ <div class="property-heading"><strong class="property-price">₹1.25 crore</strong><h3><a href="4-bhk-villa-in-zirakpur-2.html">4 BHK villa</a></h3>
+ <p class="property-location"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM12 6a3 3 0 1 0 .01 0"/></svg>Zirakpur</p></div>
+ <div class="property-facts" aria-label="Property specifications"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M4 4l6 6m10 10-6-6"/></svg>2,850 sq. ft.</span><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5ZM6 12V6a3 3 0 0 1 6 0v1M6 20v2m12-2v2"/></svg>4 baths</span><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V10M12 15C4 15 3 9 3 5c6 0 9 3 9 8m0-2c0-5 4-8 9-8 0 6-3 9-9 9"/></svg>Garden</span></div>
+ <div class="actions"><a class="outline" href="4-bhk-villa-in-zirakpur-2.html">View details <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button class="primary" data-lead="2">Enquire now</button></div></div></article><article class="listing">
+ <a class="photo" href="residential-plot-in-panchkula-1.html" aria-label="View Residential plot in Panchkula"><img src="images/plot.webp" width="505" height="281" loading="lazy" decoding="async" alt="Open residential plot beside a paved road"></a>
+ <strong class="badge badge-ready">Ready to Move</strong>
+ <button class="heart" data-save="1" aria-label="Save Residential plot in Panchkula" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 3 12C-3 4 7 0 12 7c5-7 15-3 9 5Z"/></svg></button>
+ <div class="copy">
+ <div class="property-heading"><strong class="property-price">₹48 lakh</strong><h3><a href="residential-plot-in-panchkula-1.html">Residential plot</a></h3>
+ <p class="property-location"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM12 6a3 3 0 1 0 .01 0"/></svg>Panchkula</p></div>
+ <div class="property-facts" aria-label="Property specifications"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M4 4l6 6m10 10-6-6"/></svg>250 sq. yd.</span><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 6"/></svg>East facing</span></div>
+ <div class="actions"><a class="outline" href="residential-plot-in-panchkula-1.html">View details <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button class="primary" data-lead="1">Enquire now</button></div></div></article>
 </div>
 </section>
-<section><h2>Explore Properties by Budget</h2><div class="grid six" id="ranges">
+<section class="budget-section"><h2>Explore Properties by Budget</h2><p class="local">Shortlist properties within your price range.</p><div class="grid six" id="ranges">
 <button data-budget="0">Under ₹30 Lac</button><button data-budget="1">₹30–50 Lac</button><button data-budget="2">₹50–75 Lac</button><button data-budget="3">₹75 Lac–1 Cr</button><button data-budget="4">₹1–2 Cr</button><button data-budget="5">Above ₹2 Cr</button>
 </div></section>
-<section><div class="row"><h2>Recently Added Properties</h2><button data-all="">View all properties →</button></div>
+<section class="recent-section"><div class="row"><h2>Recently Added Properties</h2><button data-all="">View all properties →</button></div>
 <div class="tabs" id="statusTabs"></div><div aria-live="polite" class="grid four" id="recent">
 <article class="listing">
-<button aria-label="View 2 BHK flat in Kharar" class="photo" data-view="7"><img alt="Residential towers with a shared garden" decoding="async" height="128" loading="lazy" src="images/new.webp" width="320"/></button>
-<strong class="badge">Ready to Move</strong>
-<button aria-label="Save 2 BHK flat" aria-pressed="false" class="heart" data-save="7"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 21 3 12C-3 4 7 0 12 7c5-7 15-3 9 5Z"></path></svg></button>
-<div class="copy"><strong>₹46 lakh</strong><h3>2 BHK flat</h3><p>Kharar · 1,125 sq. ft.</p>
-<div class="actions"><a class="outline" href="2-bhk-flat-in-kharar-7.html">View details</a><button class="primary" data-lead="7">Enquire now</button></div></div></article><article class="listing">
-<button aria-label="View 3 BHK flat in New Chandigarh" class="photo" data-view="6"><img alt="Apartment complex with a swimming pool" decoding="async" height="128" loading="lazy" src="images/pool.webp" width="318"/></button>
-<strong class="badge">Under Construction</strong>
-<button aria-label="Save 3 BHK flat" aria-pressed="false" class="heart" data-save="6"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 21 3 12C-3 4 7 0 12 7c5-7 15-3 9 5Z"></path></svg></button>
-<div class="copy"><strong>₹92 lakh</strong><h3>3 BHK flat</h3><p>New Chandigarh · 1,680 sq. ft.</p>
-<div class="actions"><a class="outline" href="3-bhk-flat-in-new-chandigarh-6.html">View details</a><button class="primary" data-lead="6">Enquire now</button></div></div></article><article class="listing">
-<button aria-label="View 4 BHK kothi in Mohali" class="photo" data-view="5"><img alt="Independent house with a gated entrance" decoding="async" height="281" loading="lazy" src="images/house.webp" width="505"/></button>
-<strong class="badge">New Launch</strong>
-<button aria-label="Save 4 BHK kothi" aria-pressed="false" class="heart" data-save="5"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 21 3 12C-3 4 7 0 12 7c5-7 15-3 9 5Z"></path></svg></button>
-<div class="copy"><strong>₹1.65 crore</strong><h3>4 BHK kothi</h3><p>Mohali · 2,450 sq. ft.</p>
-<div class="actions"><a class="outline" href="4-bhk-kothi-in-mohali-5.html">View details</a><button class="primary" data-lead="5">Enquire now</button></div></div></article><article class="listing">
-<button aria-label="View 3 BHK flat in Derabassi" class="photo" data-view="4"><img alt="Apartment towers overlooking a landscaped garden" decoding="async" height="281" loading="lazy" src="images/flat.webp" width="508"/></button>
-<strong class="badge">Ready to Move</strong>
-<button aria-label="Save 3 BHK flat" aria-pressed="false" class="heart" data-save="4"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 21 3 12C-3 4 7 0 12 7c5-7 15-3 9 5Z"></path></svg></button>
-<div class="copy"><strong>₹68 lakh</strong><h3>3 BHK flat</h3><p>Derabassi · 1,540 sq. ft.</p>
-<div class="actions"><a class="outline" href="3-bhk-flat-in-derabassi-4.html">View details</a><button class="primary" data-lead="4">Enquire now</button></div></div></article>
+ <a class="photo" href="2-bhk-flat-in-kharar-7.html" aria-label="View 2 BHK flat in Kharar"><img src="images/new.webp" width="320" height="128" loading="lazy" decoding="async" alt="Residential towers with a shared garden"></a>
+ <strong class="badge badge-ready">Ready to Move</strong>
+ <button class="heart" data-save="7" aria-label="Save 2 BHK flat in Kharar" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 3 12C-3 4 7 0 12 7c5-7 15-3 9 5Z"/></svg></button>
+ <div class="copy">
+ <div class="property-heading"><strong class="property-price">₹46 lakh</strong><h3><a href="2-bhk-flat-in-kharar-7.html">2 BHK flat</a></h3>
+ <p class="property-location"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM12 6a3 3 0 1 0 .01 0"/></svg>Kharar</p></div>
+ <div class="property-facts" aria-label="Property specifications"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M4 4l6 6m10 10-6-6"/></svg>1,125 sq. ft.</span><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5ZM6 12V6a3 3 0 0 1 6 0v1M6 20v2m12-2v2"/></svg>2 baths</span></div>
+ <div class="actions"><a class="outline" href="2-bhk-flat-in-kharar-7.html">View details <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button class="primary" data-lead="7">Enquire now</button></div></div></article><article class="listing">
+ <a class="photo" href="3-bhk-flat-in-new-chandigarh-6.html" aria-label="View 3 BHK flat in New Chandigarh"><img src="images/pool.webp" width="318" height="128" loading="lazy" decoding="async" alt="Apartment complex with a swimming pool"></a>
+ <strong class="badge badge-construction">Under Construction</strong>
+ <button class="heart" data-save="6" aria-label="Save 3 BHK flat in New Chandigarh" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 3 12C-3 4 7 0 12 7c5-7 15-3 9 5Z"/></svg></button>
+ <div class="copy">
+ <div class="property-heading"><strong class="property-price">₹92 lakh</strong><h3><a href="3-bhk-flat-in-new-chandigarh-6.html">3 BHK flat</a></h3>
+ <p class="property-location"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM12 6a3 3 0 1 0 .01 0"/></svg>New Chandigarh</p></div>
+ <div class="property-facts" aria-label="Property specifications"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M4 4l6 6m10 10-6-6"/></svg>1,680 sq. ft.</span><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Zm3 14V7h4a3 3 0 0 1 0 6H9"/></svg>Parking</span></div>
+ <div class="actions"><a class="outline" href="3-bhk-flat-in-new-chandigarh-6.html">View details <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button class="primary" data-lead="6">Enquire now</button></div></div></article><article class="listing">
+ <a class="photo" href="4-bhk-kothi-in-mohali-5.html" aria-label="View 4 BHK kothi in Mohali"><img src="images/house.webp" width="505" height="281" loading="lazy" decoding="async" alt="Independent house with a gated entrance"></a>
+ <strong class="badge badge-launch">New Launch</strong>
+ <button class="heart" data-save="5" aria-label="Save 4 BHK kothi in Mohali" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 3 12C-3 4 7 0 12 7c5-7 15-3 9 5Z"/></svg></button>
+ <div class="copy">
+ <div class="property-heading"><strong class="property-price">₹1.65 crore</strong><h3><a href="4-bhk-kothi-in-mohali-5.html">4 BHK kothi</a></h3>
+ <p class="property-location"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM12 6a3 3 0 1 0 .01 0"/></svg>Mohali</p></div>
+ <div class="property-facts" aria-label="Property specifications"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M4 4l6 6m10 10-6-6"/></svg>2,450 sq. ft.</span><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V10M12 15C4 15 3 9 3 5c6 0 9 3 9 8m0-2c0-5 4-8 9-8 0 6-3 9-9 9"/></svg>Garden</span></div>
+ <div class="actions"><a class="outline" href="4-bhk-kothi-in-mohali-5.html">View details <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button class="primary" data-lead="5">Enquire now</button></div></div></article><article class="listing">
+ <a class="photo" href="3-bhk-flat-in-derabassi-4.html" aria-label="View 3 BHK flat in Derabassi"><img src="images/flat.webp" width="508" height="281" loading="lazy" decoding="async" alt="Apartment towers overlooking a landscaped garden"></a>
+ <strong class="badge badge-ready">Ready to Move</strong>
+ <button class="heart" data-save="4" aria-label="Save 3 BHK flat in Derabassi" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 3 12C-3 4 7 0 12 7c5-7 15-3 9 5Z"/></svg></button>
+ <div class="copy">
+ <div class="property-heading"><strong class="property-price">₹68 lakh</strong><h3><a href="3-bhk-flat-in-derabassi-4.html">3 BHK flat</a></h3>
+ <p class="property-location"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM12 6a3 3 0 1 0 .01 0"/></svg>Derabassi</p></div>
+ <div class="property-facts" aria-label="Property specifications"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M4 4l6 6m10 10-6-6"/></svg>1,540 sq. ft.</span><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5ZM6 12V6a3 3 0 0 1 6 0v1M6 20v2m12-2v2"/></svg>2 baths</span></div>
+ <div class="actions"><a class="outline" href="3-bhk-flat-in-derabassi-4.html">View details <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button class="primary" data-lead="4">Enquire now</button></div></div></article>
 </div></section>
 </div>
 <section id="about"><div class="wrap stats">
@@ -117,17 +138,19 @@
 <div><i data-icon="team"></i><strong>1<small>Dedicated team</small></strong></div>
 </div></section>
 <section class="wrap" id="steps"><h2>How it works</h2><div class="grid three">
-<div><i data-icon="search"></i><h3>01　Search properties</h3><p>Filter by city, property type and budget.</p></div>
-<div><i data-icon="send"></i><h3>02　Send an enquiry</h3><p>Tell us which property caught your eye.</p></div>
-<div><i data-icon="pin"></i><h3>03　Visit the property</h3><p>Our team calls to arrange a site visit.</p></div></div></section>
-<section id="partners"><div class="wrap"><h2>Our builder partners</h2><div class="grid four">
+<div><i data-icon="search"></i><h3>Search properties</h3><p>Filter by city, property type and budget.</p></div>
+<div><i data-icon="send"></i><h3>Send an enquiry</h3><p>Tell us which property caught your eye.</p></div>
+<div><i data-icon="pin"></i><h3>Visit the property</h3><p>Our team calls to arrange a site visit.</p></div></div></section>
+<section id="partners"><div class="wrap"><h2>Our builder partners</h2><p class="local">Illustrative partner names for this preview.</p><div class="grid four">
 <strong><i data-icon="arch"></i>Archvale</strong><strong><i data-icon="tower"></i>Nivora</strong><strong><i data-icon="peak"></i>Veyra</strong><strong><i data-icon="roof"></i>Northcrest</strong>
 </div></div></section>
-<section class="wrap"><h2>Customer stories</h2><div class="grid two">
-<article class="story"><b>★★★★★</b><blockquote>“The team helped us find a flat within our budget in Mohali.”</blockquote><strong><img alt="" height="58" loading="lazy" src="images/neha.webp" width="58"/>Neha Sharma</strong></article>
-<article class="story"><b>★★★★★</b><blockquote>“We shortlisted two villas and visited both on Saturday.”</blockquote><strong><img alt="" height="58" loading="lazy" src="images/rohit.webp" width="58"/>Rohit Verma</strong></article>
+<section class="wrap customer-stories" aria-labelledby="stories-title">
+<div class="stories-heading"><h2 id="stories-title">Customer stories</h2><p class="local">Illustrative testimonials</p></div>
+<div class="grid two stories-grid">
+<article class="story"><div class="story-top"><div class="story-person"><img alt="" height="64" loading="lazy" src="images/neha.webp" width="64"/><div><h3>Neha Sharma</h3><p>Mohali</p></div></div><b class="story-stars" aria-label="Sample 5-star rating">★★★★★</b></div><blockquote>“The team helped us find a flat within our budget in Mohali.”</blockquote></article>
+<article class="story"><div class="story-top"><div class="story-person"><img alt="" height="64" loading="lazy" src="images/rohit.webp" width="64"/><div><h3>Rohit Verma</h3></div></div><b class="story-stars" aria-label="Sample 5-star rating">★★★★★</b></div><blockquote>“We shortlisted two villas and visited both on Saturday.”</blockquote></article>
 </div></section>
-<section class="wrap" id="contact"><form class="lead" id="callback"><h3>Need help finding a home?</h3>
+<section class="wrap" id="contact"><form class="lead" id="callback"><h3>Need help finding a home?<small class="callback-note">Preview form · No enquiry sent</small></h3>
 <input aria-label="Full name" maxlength="70" name="name" pattern=".*\S.*" placeholder="Full name" required=""/>
 <input aria-label="Mobile number" inputmode="numeric" maxlength="10" name="phone" pattern="[6-9][0-9]{9}" placeholder="Mobile number" required="" title="10-digit Indian mobile number" type="tel"/>
 <select aria-label="Preferred location" name="city"><option value="">Preferred location</option></select>
@@ -137,6 +160,6 @@
 <div><h3>Company</h3><a href="#about">About Us</a><a href="#contact">Contact Us</a><a href="#partners">Our Builders</a><a href="#steps">How It Works</a><button data-info="FAQs">FAQs</button><button data-info="Blog">Blog</button></div><div><h3>Properties</h3><button data-type="0">Flats</button><button data-type="2">Villas</button><button data-type="3">Plots</button><button data-type="1">Kothis</button><button data-info="Builder Floors">Builder Floors</button><button data-info="Penthouses">Penthouses</button></div><div><h3>Locations</h3><button data-city="0">Mohali</button><button data-city="1">Zirakpur</button><button data-city="2">Panchkula</button><button data-city="3">Kharar</button><button data-city="4">New Chandigarh</button><button data-city="5">Derabassi</button></div><div><h3>Contact</h3><button data-info="Phone Number">Phone Number</button><button data-info="WhatsApp">WhatsApp</button><button data-info="Email">Email</button><button data-info="Office Address">Office Address</button><button data-info="Social Media">Social Media</button><button data-info="Google Maps">Google Maps</button></div>
 </div>
 <div class="row bottom"><a href="#home"><img alt="Tricity Properties" class="logo" height="342" src="images/light.png" width="1174"/></a><button data-info="Privacy Policy">Privacy Policy</button><button data-info="Terms of Use">Terms of Use</button></div>
-<small>Design preview · Sample inventory, partners and reviews. Enquiries are not sent.</small></div></footer>
+</div></footer>
 <dialog aria-labelledby="dialogTitle" id="popup"><button aria-label="Close" id="close">×</button><div id="inside"></div></dialog>
 </body></html>

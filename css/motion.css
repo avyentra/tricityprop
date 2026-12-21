@@ -1,0 +1,21 @@
+/* Progressive enhancement: no content hidden while waiting for JavaScript. */
+@media(prefers-reduced-motion:no-preference){
+ @keyframes enter-soft{from{opacity:.65;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes dialog-enter{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
+ .intro .eyebrow,.intro h1,.intro p,.detail-top,.gallery-shell{animation:enter-soft .45s ease-out both}
+ .intro h1{animation-delay:50ms}.intro p{animation-delay:90ms}
+ .motion-enter{animation:enter-soft .4s ease-out both}
+ dialog[open]{animation:dialog-enter .2s ease-out both}
+ header nav.open{animation:enter-soft .18s ease-out both}
+ .primary,.gold,.outline,.listing,.story,#cityCards button,#typeCards button{transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease,color .2s ease}
+ @media(hover:hover) and (pointer:fine){.listing:hover,.story:hover,#cityCards button:hover,#typeCards button:hover{transform:translateY(-3px);box-shadow:0 8px 22px #12483b15}.primary:hover,.gold:hover,.outline:hover{transform:translateY(-1px)}}
+ .primary:active,.gold:active,.outline:active{transform:scale(.98)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+@media(max-width:600px){
+ .detail .layout>*{min-width:0}.detail .facts>*{min-width:0;overflow-wrap:anywhere}
+ .detail-sticky .bar{flex-wrap:wrap;gap:8px}.detail-sticky .actions{flex-wrap:wrap;flex:1 1 100%}.detail-sticky .actions a{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center}
+ .detail .media-links{flex-wrap:wrap}.detail .media-links a,.detail .media-links button{min-width:70px}
+ .gallery-shortcuts{max-width:calc(100% - 16px);bottom:8px;flex-wrap:wrap}.gallery-shortcuts .outline{min-height:36px}#allphotos{top:8px;bottom:auto;min-height:36px}
+ .detail-actions button,.detail-actions a{min-height:44px}.detail .enquiry input,.detail .enquiry select{font-size:16px}
+}

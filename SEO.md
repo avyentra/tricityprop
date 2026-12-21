@@ -20,3 +20,7 @@ Only the homepage has a standalone URL. Filters and dialogs are not separate SEO
 ## V21 performance and search updates
 Seven static property URLs now have individual titles, descriptions, initial listing content and crawlable links. Legacy property-details.html?id= links remain supported. Sample detail pages remain noindex and excluded from the sitemap even when the homepage launch script is run. Verify real inventory and generate the production property sitemap before enabling their indexing. No search-volume or competition measurements have been obtained; suggested keyword targets are local property type + city combinations. Do not add meta keywords or keyword stuffing.
 Fonts converted to WOFF2, smaller mobile hero added, image dimensions and deferred loading improved. Test LCP <=2.5s, INP <=200ms, CLS <=0.1 and Lighthouse mobile/desktop on the deployed site; these are targets, not measured results. Enable compression and caching on the production host. Configure Search Console and analytics only after domain and consent requirements are settled. Enquiry forms are still previews, not a connected backend.
+
+V23: properties.html is a separate filterable sample inventory page, kept noindex until verified inventory and domain are available. Filter query variants are not intended for indexing.
+
+V25: 25 sample properties across six cities, with 18 additional dedicated noindex detail pages. Existing images reused as illustrative references.
